@@ -5,5 +5,9 @@ export interface Ville {
 }
 
 export interface VilleMeteo extends Ville {
-  temperature: number;
+  temperature: number; // °C
+  ressenti: number;    // °C
+  humidite: number;    // %
+  vent: number;        // km/h
+  codeMeteo: number;   // code WMO (soleil, pluie…)
 }

@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.carte {
+  --accent: #64748b;
+
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  // Couleur selon la température
+  &.glacial  { --accent: #3b82f6; }
+  &.froid    { --accent: #06b6d4; }
+  &.doux     { --accent: #22c55e; }
+  &.chaud    { --accent: #f59e0b; }
+  &.canicule { --accent: #ef4444; }
+
+  &__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+  }
+
+  &__icone {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  &__temperature {
+    margin: 0.75rem 0 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  &__libelle {
+    margin: 0.25rem 0 1rem;
+    color: #475569;
+  }
+
+  &__details {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid #e2e8f0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: #64748b;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    strong {
+      color: #0f172a;
+    }
+  }
+
+  &__coordonnees {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+}

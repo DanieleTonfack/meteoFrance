@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.entete {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    opacity: 0.9;
+  }
+}
+
+.contenu {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.pied {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+
+  a {
+    color: #2563eb;
+  }
+}

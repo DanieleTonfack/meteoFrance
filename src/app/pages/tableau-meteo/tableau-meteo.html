@@ -1,0 +1,29 @@
+<section class="tableau">
+  <div class="tableau__barre">
+    <p class="tableau__maj">
+      @if (derniereMiseAJour(); as date) {
+        Mis à jour à <strong>{{ date | date: 'HH:mm:ss' }}</strong> · actualisation automatique toutes les 10 min
+      } @else {
+        Récupération des données…
+      }
+    </p>
+
+    <button type="button" (click)="actualiser()" [disabled]="chargement()">
+      {{ chargement() ? 'Actualisation…' : '↻ Actualiser' }}
+    </button>
+  </div>
+
+  @if (erreur(); as message) {
+    <p class="tableau__erreur" role="alert">{{ message }}</p>
+  }
+
+  @if (chargement() && villes().length === 0) {
+    <p class="tableau__chargement">Chargement de la météo…</p>
+  }
+
+  <div class="tableau__grille">
+    @for (ville of villes(); track ville.nom) {
+      <app-carte-ville [ville]="ville" />
+    }
+  </div>
+</section>

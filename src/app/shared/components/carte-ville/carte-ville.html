@@ -1,0 +1,21 @@
+<article class="carte" [class]="niveau()">
+  <header class="carte__entete">
+    <h2>{{ ville().nom }}</h2>
+    <span class="carte__icone" [title]="ville().codeMeteo | meteo">
+      {{ ville().codeMeteo | meteo: 'icone' }}
+    </span>
+  </header>
+
+  <p class="carte__temperature">{{ ville().temperature | number: '1.0-1' }} °C</p>
+  <p class="carte__libelle">{{ ville().codeMeteo | meteo }}</p>
+
+  <ul class="carte__details">
+    <li>Ressenti <strong>{{ ville().ressenti | number: '1.0-1' }} °C</strong></li>
+    <li>Vent <strong>{{ ville().vent | number: '1.0-0' }} km/h</strong></li>
+    <li>Humidité <strong>{{ ville().humidite }} %</strong></li>
+  </ul>
+
+  <p class="carte__coordonnees">
+    📍 {{ ville().latitude | number: '1.4-4' }}, {{ ville().longitude | number: '1.4-4' }}
+  </p>
+</article>
